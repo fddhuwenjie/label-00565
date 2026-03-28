@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bom-backend
+    ports:
+      - "5001:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__Default=Data Source=/app/data/bom.db
+      - HOST_API_PORT=5001
+    volumes:
+      - bom-data:/app/data
+    networks:
+      - bom-net
+
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    container_name: bom-frontend-admin
+    ports:
+      - "8888:80"
+    depends_on:
+      - backend
+    networks:
+      - bom-net
+
+volumes:
+  bom-data:
+
+networks:
+  bom-net:
+    driver: bridge

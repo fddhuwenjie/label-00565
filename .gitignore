@@ -1,0 +1,30 @@
+# General
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+
+# Backend (.NET)
+backend/bin/
+backend/obj/
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+backend/.vs/
+backend/.vscode/
+backend/Properties/launchSettings.json.user
+
+# Frontend
+frontend-admin/node_modules/
+frontend-admin/dist/
+frontend-admin/.cache/
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.user
+
+# Docker
+.docker/
